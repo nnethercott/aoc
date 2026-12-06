@@ -4,7 +4,7 @@ const fs = std.fs;
 
 pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
-    const optimize = b.standardOptimizeOption(.{});
+    const optimize = b.standardOptimizeOption(.{ .preferred_optimize_mode = .fast });
 
     // must open the dir before iterating
     const cwd = try Io.Dir.cwd().openDir(b.graph.io, "./", .{ .iterate = true });
@@ -44,6 +44,8 @@ fn add_day_to_build_graph(
             .optimize = optimize,
         }),
     });
+
+    b.installArtifact(exec);
 
     const exec_step = b.addRunArtifact(exec);
     exec_step.setCwd(b.path(dir));
